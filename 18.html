@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VGscore_silat.jepara</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#050a18;color:#fff}
+button{border:0;border-radius:10px;padding:12px;font-weight:bold;color:#fff;background:#1e293b;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.96);filter:brightness(1.35)}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:4px 0}
+.wrap{max-width:1000px;margin:auto;padding:10px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.blue{background:#2563eb}.red{background:#e11d48}.green{background:#059669}
+.amber{background:#f59e0b;color:#000}.dark{background:#1e293b}.indigo{background:#4f46e5}
+.hidden{display:none}.center{text-align:center}
+.menu{display:flex;flex-wrap:wrap;gap:5px;background:#0b132b;padding:8px;position:sticky;top:0;z-index:9}
+.menu button{padding:8px;font-size:12px}.menu button.on{background:#2563eb}
+.logo{width:70px;height:70px;margin:auto;background:#070d1f;border:2px solid #d97706;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fbbf24}
+.badge{background:#064e3b;color:#6ee7b7;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:bold}
+.tvgrid{display:grid;grid-template-columns:60px 1fr 44px 1fr 60px;gap:5px}
+@media(min-width:700px){.tvgrid{grid-template-columns:90px 1fr 80px 1fr 90px;gap:10px}}
+.pen{border:1px solid #334155;border-radius:10px;text-align:center;overflow:hidden}
+.pen div{border-bottom:1px solid #334155;padding:3px}
+.pen .row{display:grid;grid-template-columns:1fr 1fr;font-size:22px}
+.score{border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20vw;font-weight:900;min-height:200px}
+@media(min-width:700px){.score{font-size:160px;min-height:320px}}
+.sblue{background:#1d4ed8;border:2px solid #60a5fa}
+.sred{background:#2a0a12;color:#fb7185;border:2px solid #9f1239}
+.round{border:1px solid #334155;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.round b{width:34px;height:34px;border:2px solid #334155;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+.round b.on{background:#fbbf24;color:#000}
+.headb{background:#1d4ed8;border-radius:0 12px 12px 0;padding:8px}
+.headr{background:#be123c;border-radius:12px 0 0 12px;padding:8px;text-align:right}
+.hex{background:#f59e0b;color:#000;text-align:center;padding:6px 14px;font-weight:900}
+.timer{font-size:50px;font-weight:900;text-align:center}
+.jbtn{width:100%;padding:18px;margin-top:10px;font-size:24px}
+.item{display:flex;justify-content:space-between;gap:8px;background:#1e293b;border-radius:12px;padding:10px;margin:6px 0;font-size:13px}
+.verify{background:#0b1220;border:1px solid #b45309;border-top:3px solid #f59e0b;border-radius:16px;padding:16px;margin:10px 0;text-align:center}
+.vlabel{font-size:10px;letter-spacing:4px;color:#fbbf24;font-weight:bold}
+.vtitle{font-size:26px;font-weight:900;margin:4px}
+.vpill{display:inline-block;padding:3px 14px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:2px}
+.votes{display:flex;justify-content:center;gap:14px;margin:16px 0 4px}
+.dot{width:46px;height:46px;border-radius:50%;border:2px solid #475569;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-weight:900;margin:auto}
+.dot.sah{background:#059669;border-color:#34d399;color:#fff}
+.dot.tidak{background:#e11d48;border-color:#fb7185;color:#fff}
+.vstat{font-size:10px;color:#94a3b8;margin-top:5px;font-weight:bold}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:14px auto 0}
+.vbtns button{padding:14px;letter-spacing:2px}
+.jbox{background:#1e293b;border-radius:12px;padding:10px;text-align:center}
+.jbox b{font-size:24px;display:block}.jbox.aktif{border:2px solid #f59e0b}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid #334155;padding:7px;text-align:left}th{background:#1d4ed8}
+.aksi{width:100%;padding:15px;margin-top:8px}
+.fotorow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0}
+.fotobox{text-align:center}
+.foto{object-fit:cover;margin:auto;display:block;background:#1e293b}
+.fotokosong{margin:auto;display:flex;align-items:center;justify-content:center;font-weight:900;background:#1e293b;color:#94a3b8}
+.vs{font-size:28px;font-weight:900;color:#fbbf24}
+</style></head><body><div class="wrap">
+<div class="center"><b>VGscore_silat.jepara</b> <span class="badge" id="sync">SYNC</span></div>
+
+<div id="login" class="card center" style="max-width:460px;margin:24px auto">
+<div class="logo">VG</div><p><span class="badge">SELAMAT DATANG</span></p>
+<h2>VGScore_silat.jepara</h2>
+<p style="color:#94a3b8;font-size:13px">KEJUARAAN PENCAK SILAT</p>
+<input id="user" placeholder="Username Admin">
+<input id="pass" type="password" placeholder="Password">
+<button type="button" class="blue" style="width:100%" onclick="login()">Masuk ke Sistem</button>
+<p style="font-size:12px;color:#94a3b8">Login admin untuk Sekretaris</p>
+<div class="grid">
+<button type="button" class="dark" onclick="masuk('tv')">Layar TV Tanding</button>
+<button type="button" class="dark" onclick="masuk('tvtgr')">TV TGR</button>
+<button type="button" class="dark" onclick="masuk('juri')">Juri Tanding</button>
+<button type="button" class="dark" onclick="masuk('tgr')">Juri TGR</button>
+<button type="button" class="dark" onclick="masuk('dewan')">Dewan / KP</button>
+<button type="button" class="dark" onclick="masuk('timer')">Timer Tanding</button>
+<button type="button" class="dark" onclick="masuk('jadwal')">Jadwal</button>
+<button type="button" class="dark" onclick="masuk('monitor')">Monitor</button>
+</div></div>
+
+<div id="app" class="hidden">
+<div class="menu" id="menu">
+<button type="button" data-v="sekre" onclick="show('sekre')">Sekretaris dan Bagan</button>
+<button type="button" data-v="jadwal" onclick="show('jadwal')">Jadwal</button>
+<button type="button" data-v="tv" onclick="show('tv')">Layar TV</button>
+<button type="button" data-v="juri" onclick="show('juri')">Juri Tanding</button>
+<button type="button" data-v="dewan" onclick="show('dewan')">Dewan / KP</button>
+<button type="button" data-v="timer" onclick="show('timer')">Timer</button>
+<button type="button" data-v="tgr" onclick="show('tgr')">Juri TGR</button>
+<button type="button" data-v="tvtgr" onclick="show('tvtgr')">TV TGR</button>
+<button type="button" data-v="monitor" onclick="show('monitor')">Monitor</button>
+<button type="button" onclick="location.reload()">Keluar</button>
+</div>
+
+<div id="sekre" class="card view">
+<h3>1. Pengaturan Acara</h3>
+<input id="ev" value="KEJUARAAN PENCAK SILAT">
+<h3>2. Daftar Partai Tanding</h3>
+<p style="font-size:12px;color:#94a3b8">Format: Partai | Biru | Kontingen | Merah | Kontingen | Kelas</p>
+<textarea id="daftar" rows="7" placeholder="1 | Andi | PSHT | Budi | Tapak Suci | Kelas A"></textarea>
+<button type="button" class="green aksi" onclick="simpanDaftar()">Simpan Daftar Partai</button>
+<div id="listPartai"></div>
+<button type="button" class="amber aksi" onclick="partaiBerikutnya()">Partai Berikutnya</button>
+<h3>3. Foto Atlet di Layar TV</h3>
+<p style="font-size:12px;color:#94a3b8">Pilih foto dari galeri HP, atau tempel link foto.</p>
+<div class="grid">
+<div><label style="font-size:12px;color:#60a5fa"><b>Foto Sudut Biru</b></label>
+<input type="file" accept="image/*" onchange="bacaFoto(this,'b')">
+<input id="fotoBurl" placeholder="atau link foto Biru"></div>
+<div><label style="font-size:12px;color:#fb7185"><b>Foto Sudut Merah</b></label>
+<input type="file" accept="image/*" onchange="bacaFoto(this,'r')">
+<input id="fotoRurl" placeholder="atau link foto Merah"></div>
+</div>
+<label style="font-size:12px">Ukuran Foto: <b id="fotoSizeLabel">120</b> px
+<input id="fotoSize" type="range" min="60" max="240" value="120" oninput="stelFoto()"></label>
+<div class="grid">
+<select id="fotoShape" onchange="stelFoto()">
+<option value="50%">Bentuk Lingkaran</option>
+<option value="18px">Bentuk Kotak Lengkung</option>
+<option value="0">Bentuk Kotak</option></select>
+<select id="fotoShow" onchange="stelFoto()">
+<option value="1">Foto Ditampilkan</option>
+<option value="0">Foto Disembunyikan</option></select>
+</div>
+<button type="button" class="green aksi" onclick="terapkanFoto()">Terapkan Foto ke Layar TV</button>
+<button type="button" class="dark aksi" onclick="hapusFoto()">Hapus Foto</button>
+<div id="fotoPreview"></div>
+<h3>4. Bagan Otomatis</h3>
+<textarea id="roster" rows="5" placeholder="Satu baris satu atlet, 8 atlet"></textarea>
+<button type="button" class="green aksi" onclick="buatBagan()">Buat Bagan Otomatis</button>
+<div id="bracket"></div>
+<h3>5. Daftar Atlet TGR</h3>
+<p style="font-size:12px;color:#94a3b8">Format: Nama | Kontingen | Kategori</p>
+<textarea id="daftarTgr" rows="5" placeholder="Sari | PSHT | Tunggal"></textarea>
+<button type="button" class="green aksi" onclick="simpanTgr()">Simpan Daftar TGR</button>
+<div id="listTgr"></div>
+<h3>6. Jadwal Otomatis</h3>
+<div class="grid">
+<label style="font-size:12px">Jam Mulai<input id="jamMulai" type="time" value="08:00"></label>
+<label style="font-size:12px">Durasi menit<input id="durasi" type="number" value="10"></label>
+<input id="gelanggang" value="Gelanggang A">
+<select id="urutan"><option value="tanding">Tanding dulu</option><option value="tgr">TGR dulu</option><option value="campur">Campur</option></select>
+</div>
+<button type="button" class="indigo aksi" onclick="jadwalOtomatis()">Buat Jadwal Otomatis</button>
+<h3>7. Jadwal Manual</h3>
+<p style="font-size:12px;color:#94a3b8">Jam | Partai | Jenis | Biru | Kontingen | Merah | Kontingen | Kelas | Gelanggang</p>
+<textarea id="jmText" rows="5"></textarea>
+<button type="button" class="blue aksi" onclick="jadwalManual()">Simpan Jadwal Manual</button>
+<h3>8. Kirim dan Excel</h3>
+<button type="button" class="green aksi" onclick="kirimJadwal()">KIRIM JADWAL KE SEMUA PERANGKAT</button>
+<button type="button" class="amber aksi" onclick="exportExcel()">EXPORT KE MS EXCEL</button>
+<button type="button" class="dark aksi" onclick="salinExcel()">Salin untuk Tempel ke Excel</button>
+</div>
+
+<div id="jadwal" class="card view">
+<h3 class="center" id="jadwalJudul">JADWAL</h3>
+<p class="center" style="font-size:12px;color:#94a3b8" id="jadwalInfo"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Jam</th><th>Partai</th><th>Jenis</th><th>Biru/Atlet</th><th>Kontingen</th><th>Merah</th><th>Kontingen</th><th>Kelas</th><th>Gelanggang</th></tr></thead>
+<tbody id="jadwalBody"></tbody></table></div>
+<button type="button" class="green aksi" onclick="kirimJadwal()">KIRIM JADWAL KE SEMUA PERANGKAT</button>
+<button type="button" class="amber aksi" onclick="exportExcel()">EXPORT KE MS EXCEL</button>
+</div>
+
+<div id="tv" class="view">
+<div id="verifyTv"></div>
+<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0">
+<div class="headb"><b id="tvb">-</b><br><small id="tvbc">-</small></div>
+<div class="logo" style="width:50px;height:50px;font-size:19px">VG</div>
+<div class="headr"><b id="tvr">-</b><br><small id="tvrc">-</small></div></div>
+<div id="fotoTv"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<div class="card" style="margin:0"><b id="tvkelas">-</b><br><small id="tvstatus">IDLE</small></div>
+<div class="hex">PARTAI<br><span id="tvpartai" style="font-size:24px">1</span></div>
+<div class="card timer" style="margin:0;font-size:32px" id="tvt">02:00</div></div>
+<div class="tvgrid" style="margin-top:8px">
+<div class="pen" id="penb"></div><div class="score sblue" id="sb">0</div>
+<div class="round"><small>ROUND</small><b id="r1">I</b><b id="r2">II</b><b id="r3">III</b><b id="diff">0</b></div>
+<div class="score sred" id="sr">0</div><div class="pen" id="penr"></div></div>
+<div id="winner" class="center" style="margin-top:8px;padding:12px;border-radius:12px;font-weight:900"></div>
+</div>
+
+<div id="juri" class="view">
+<h3>Panel Juri Tanding</h3>
+<button type="button" id="jtab1" onclick="JID=1;render()">Juri 1</button>
+<button type="button" id="jtab2" onclick="JID=2;render()">Juri 2</button>
+<button type="button" id="jtab3" onclick="JID=3;render()">Juri 3</button>
+<div id="verifyJuri"></div>
+<p class="center" id="jlock" style="font-weight:900"></p>
+<div class="grid">
+<div class="card" style="border:2px solid #2563eb"><div class="center" style="color:#60a5fa;font-weight:900">BIRU (<span id="jbn">-</span>)</div>
+<button type="button" class="jbtn blue" onclick="vote('b',1)">+1 PUKULAN</button>
+<button type="button" class="jbtn" style="background:#1e40af" onclick="vote('b',2)">+2 TENDANGAN</button></div>
+<div class="card" style="border:2px solid #e11d48"><div class="center" style="color:#fb7185;font-weight:900">MERAH (<span id="jrn">-</span>)</div>
+<button type="button" class="jbtn red" onclick="vote('r',1)">+1 PUKULAN</button>
+<button type="button" class="jbtn" style="background:#881337" onclick="vote('r',2)">+2 TENDANGAN</button></div>
+</div>
+<p class="center" id="jmsg">Sah jika 2 juri menekan sama</p>
+<p class="center" style="color:#94a3b8;font-size:13px" id="lastInput">Input terakhir: belum ada</p>
+<div class="grid">
+<button type="button" class="amber" style="padding:16px" onclick="batalTekanan()">BATAL TEKANAN SAYA</button>
+<button type="button" class="dark" style="padding:16px;border:2px solid #f59e0b" onclick="batalInput()">BATAL INPUT TERAKHIR</button>
+</div>
+</div>
+
+<div id="dewan" class="card view">
+<h3>Dewan / KP - Partai <span id="dpartai">1</span></h3>
+<div class="grid"><div id="detailB"></div><div id="detailR"></div></div>
+<div id="verifyDewan"></div>
+<div class="grid" style="margin-top:10px">
+<button type="button" class="green" id="dbtn" onclick="toggleTimer()">Mulai Pertandingan</button>
+<button type="button" class="indigo" onclick="selesai()">Selesai Pertandingan</button>
+<button type="button" class="green" onclick="minta('b','jatuhan')">Biru Jatuhan +3</button>
+<button type="button" class="green" onclick="minta('r','jatuhan')">Merah Jatuhan +3</button>
+<button type="button" class="dark" onclick="minta('b','binaan')">Biru Binaan</button>
+<button type="button" class="dark" onclick="minta('r','binaan')">Merah Binaan</button>
+<button type="button" class="amber" onclick="minta('b','teguran')">Biru Teguran -1</button>
+<button type="button" class="amber" onclick="minta('r','teguran')">Merah Teguran -1</button>
+<button type="button" class="red" onclick="minta('b','peringatan')">Biru Peringatan -5</button>
+<button type="button" class="red" onclick="minta('r','peringatan')">Merah Peringatan -5</button>
+<button type="button" class="blue" onclick="keputusan('DISKUALIFIKASI','MERAH')">DQ Biru</button>
+<button type="button" class="red" onclick="keputusan('DISKUALIFIKASI','BIRU')">DQ Merah</button>
+<button type="button" class="blue" onclick="keputusan('MENANG WMP','BIRU')">Biru WMP</button>
+<button type="button" class="red" onclick="keputusan('MENANG WMP','MERAH')">Merah WMP</button>
+</div>
+<p class="center" style="color:#94a3b8;font-size:13px" id="lastDewan">Input Dewan terakhir: belum ada</p>
+<p class="center" style="color:#94a3b8;font-size:13px" id="lastPoinDewan">Poin Juri terakhir: belum ada</p>
+<div class="grid">
+<button type="button" class="amber" style="padding:16px" onclick="batalDewan()">BATAL INPUT DEWAN TERAKHIR</button>
+<button type="button" class="dark" style="padding:16px;border:2px solid #f59e0b" onclick="batalInput()">BATAL POIN JURI TERAKHIR</button>
+</div>
+</div>
+
+<div id="timer" class="card view center">
+<h3>Timer - Babak <span id="tround">1</span></h3>
+<div class="timer" id="tt">02:00</div>
+<div class="grid">
+<button type="button" class="blue" id="tbtn" onclick="toggleTimer()">Mulai</button>
+<button type="button" class="dark" onclick="S.sec=120;S.run=false;ubah()">Reset 02:00</button>
+<button type="button" class="dark" onclick="babak(1)">Babak 1</button>
+<button type="button" class="dark" onclick="babak(2)">Babak 2</button>
+<button type="button" class="dark" onclick="babak(3)">Babak 3</button>
+<button type="button" class="indigo" onclick="selesai()">Selesai</button>
+</div></div>
+
+<div id="tgr" class="card view">
+<h3>Panel 4 Juri TGR</h3>
+<p class="center"><b id="tgrname2">-</b></p>
+<div class="grid4">
+<button type="button" id="tjtab1" onclick="TJID=1;render()">Juri 1</button>
+<button type="button" id="tjtab2" onclick="TJID=2;render()">Juri 2</button>
+<button type="button" id="tjtab3" onclick="TJID=3;render()">Juri 3</button>
+<button type="button" id="tjtab4" onclick="TJID=4;render()">Juri 4</button></div>
+<div class="grid4" id="tgrBoxes" style="margin-top:10px"></div>
+<p class="center">Nilai Juri <span id="tjNow">1</span>: <b id="tgrMine" style="font-size:28px">9.90</b> - Salah <span id="tgrWrong">0</span>x</p>
+<div class="grid">
+<button type="button" class="red" style="padding:22px" onclick="tgrSalah(1)">WRONG MOVE -0.01</button>
+<button type="button" class="dark" style="padding:22px" onclick="tgrSalah(-1)">Batal Salah +0.01</button>
+<button type="button" class="amber" onclick="S.tgrJudges=[{wrong:0},{wrong:0},{wrong:0},{wrong:0}];ubah()">Reset 4 Juri</button>
+<button type="button" class="green" id="tgrbtn" onclick="S.tgrRun=!S.tgrRun;ubah()">Timer TGR</button>
+</div>
+<p class="center">NILAI AKHIR RATA-RATA 4 JURI</p>
+<div class="timer" id="tgrscore">9.90</div>
+<button type="button" class="indigo aksi" onclick="S.tgrRun=false;ubah();show('tvtgr')">Selesai TGR</button>
+</div>
+
+<div id="tvtgr" class="card view center">
+<p><span class="badge">VGscore_silat.jepara</span></p>
+<h2 id="tvtgrname">-</h2><p id="tvtgrcont" style="color:#94a3b8">-</p>
+<div class="grid4" id="tvtgrBoxes"></div>
+<div class="grid" style="margin-top:10px">
+<div class="card"><small>WAKTU</small><div class="timer" id="tvtgrt">03:00</div></div>
+<div class="card" style="background:#2563eb"><small>NILAI AKHIR</small><div class="timer" id="tvtgrscore">9.90</div></div>
+</div></div>
+
+<div id="monitor" class="card view"><h3>Monitor</h3><div id="log" style="font-size:12px"></div></div>
+</div></div>
+
+<script>
+var BASE="https://scoring-pencak-silat-485a2-default-rtdb.asia-southeast1.firebasedatabase.app/vg_silat/";
+var FB=BASE+"gelanggang-b.json";
+var VOTE=BASE+"gelanggang-b-vote.json";
+var FOTO=BASE+"gelanggang-b-foto.json";
+var DEV="dev"+Math.random().toString(36).slice(2,9);
+var JID=1,TJID=1,pulling=false,votePulling=false;
+var lastVoteId="",sending=false,sendQueued=false,strukturTerakhir="";
+function atlet(){return{name:"-",cont:"-",score:0,drop:0,binaan:0,teguran:0,peringatan:0};}
+var S={b:atlet(),r:atlet(),sec:120,run:false,round:1,partai:1,kelas:"-",
+ev:"KEJUARAAN PENCAK SILAT",winner:"",pending:null,verify:null,history:[],dewanHistory:[],
+partaiList:[],tgrList:[],jadwal:[],aktifIdx:-1,bracket:"",log:[],fotoVer:0,
+foto:{b:"",r:"",size:120,shape:"50%",show:1},
+tgrJudges:[{wrong:0},{wrong:0},{wrong:0},{wrong:0}],
+tgrSec:180,tgrRun:false,tgrname:"-",tgrcont:"-",tgrcat:"Tunggal",updatedAt:0};
+function $(i){return document.getElementById(i);}
+function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),d=s%60;return (m<10?"0":"")+m+":"+(d<10?"0":"")+d;}
+function nilaiJ(i){return Math.max(0,9.90-S.tgrJudges[i].wrong*0.01).toFixed(2);}
+function nilaiTgr(){var t=0;for(var i=0;i<4;i++)t+=parseFloat(nilaiJ(i));return (t/4).toFixed(2);}
+function ikon(e,on,label){return "<span style='"+(on?"":"filter:grayscale(1);opacity:.35")+"'>"+e+"</span>"+(label?"<br><b style='font-size:11px'>"+label+"</b>":"");}
+function pen(a,c){
+ return "<div style='font-size:20px;font-weight:900;color:"+c+"'>"+a.binaan+"</div>"+
+ "<div class='row'><span>"+ikon("✋",a.binaan>=1)+"</span><span>"+ikon("✋",a.binaan>=2)+"</span></div>"+
+ "<div class='row'><span>"+ikon("☝️",a.teguran>=1)+"</span><span>"+ikon("☝️",a.teguran>=2)+"</span></div>"+
+ "<div class='row'><span>"+ikon("🙋",a.peringatan>=1,"I")+"</span><span>"+ikon("🙋",a.peringatan>=2,"II")+"</span></div>"+
+ "<div style='font-size:22px'>"+ikon("🙋",a.peringatan>=3,"III")+"</div>"+
+ "<div style='background:#1e293b'><small>DROPING</small><br><b style='font-size:24px'>"+a.drop+"</b></div>";
+}
+function detail(a,label,c){
+ return "<b style='color:"+c+"'>"+label+"</b><br><b>"+a.name+"</b> ("+a.cont+")<br>Skor <b>"+a.score+"</b> - Droping "+a.drop+
+ "<br>Binaan "+a.binaan+" - Teguran "+a.teguran+" - Peringatan "+a.peringatan;
+}
+function satuFoto(side){
+ var f=S.foto,a=S[side],src=f[side];
+ var warna=side=="b"?"#2563eb":"#e11d48";
+ var style="width:"+f.size+"px;height:"+f.size+"px;border-radius:"+f.shape+";border:4px solid "+warna;
+ var gambar=src?"<img class='foto' style='"+style+"' src='"+src+"'>":
+  "<div class='fotokosong' style='"+style+";font-size:"+(f.size/2.5)+"px'>"+(a.name?a.name.charAt(0).toUpperCase():"-")+"</div>";
+ return "<div class='fotobox'>"+gambar+
+  "<div style='font-weight:900;margin-top:6px'>"+a.name+"</div>"+
+  "<small style='color:#94a3b8'>"+a.cont+"</small></div>";
+}
+function fotoHTML(){
+ if(!S.foto||!S.foto.show)return "";
+ return "<div class='fotorow'>"+satuFoto("b")+"<div class='vs'>VS</div>"+satuFoto("r")+"</div>";
+}
+function kirimFoto(){
+ fetch(FOTO,{method:"PUT",headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({ver:S.fotoVer,foto:S.foto})}).catch(function(){});
+}
+function pullFoto(){
+ fetch(FOTO).then(function(r){return r.json();}).then(function(d){
+  if(d&&d.foto&&d.ver>=S.fotoVer){S.foto=d.foto;S.fotoVer=d.ver;
+   $("fotoTv").innerHTML=fotoHTML();$("fotoPreview").innerHTML=fotoHTML();}
+ }).catch(function(){});
+}
+function bacaFoto(input,side){
+ var file=input.files[0];if(!file)return;
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){
+  var c=document.createElement("canvas");c.width=320;c.height=320;
+  var x=c.getContext("2d"),s=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,320,320);
+  S.foto[side]=c.toDataURL("image/jpeg",0.72);
+  S.fotoVer=Date.now();URL.revokeObjectURL(url);
+  kirimFoto();ubah();
+  alert("Foto "+(side=="b"?"Biru":"Merah")+" terpasang di TV");
+ };
+ img.src=url;
+}
+function stelFoto(){
+ S.foto.size=parseInt($("fotoSize").value);
+ S.foto.shape=$("fotoShape").value;
+ S.foto.show=parseInt($("fotoShow").value);
+ $("fotoSizeLabel").textContent=S.foto.size;
+ $("fotoTv").innerHTML=fotoHTML();$("fotoPreview").innerHTML=fotoHTML();
+}
+function terapkanFoto(){
+ if($("fotoBurl").value.trim())S.foto.b=$("fotoBurl").value.trim();
+ if($("fotoRurl").value.trim())S.foto.r=$("fotoRurl").value.trim();
+ stelFoto();S.fotoVer=Date.now();kirimFoto();ubah();
+ alert("Foto diterapkan ke Layar TV");
+}
+function hapusFoto(){S.foto.b="";S.foto.r="";S.fotoVer=Date.now();
+ $("fotoBurl").value="";$("fotoRurl").value="";kirimFoto();ubah();}
+function verifyHTML(mode){
+ if(!S.verify)return "";
+ var v=S.verify;if(!v.votes)v.votes={1:null,2:null,3:null};
+ var h="<div class='verify'><div class='vlabel'>VERIFIKASI</div>"+
+ "<div class='vtitle'>"+v.jenis.toUpperCase()+"</div>"+
+ "<div>"+S[v.side].name+" ("+S[v.side].cont+")</div>"+
+ "<span class='vpill' style='background:"+(v.side=="b"?"#2563eb":"#e11d48")+"'>SUDUT "+(v.side=="b"?"BIRU":"MERAH")+"</span>"+
+ "<div class='votes'>";
+ for(var i=1;i<=3;i++){var x=v.votes[i];
+  h+="<div><div class='dot "+(x===true?"sah":x===false?"tidak":"")+"'>J"+i+"</div>"+
+  "<div class='vstat'>"+(x===true?"SAH":x===false?"TIDAK":"MENUNGGU")+"</div></div>";}
+ h+="</div>";
+ if(mode=="juri")h+="<div class='vbtns'><button type='button' class='green' onclick='voteVerify(true)'>SAH</button><button type='button' class='red' onclick='voteVerify(false)'>TIDAK</button></div>";
+ if(mode=="dewan")h+="<div class='vbtns'><button type='button' class='green' onclick='terapkan()'>TERAPKAN</button><button type='button' class='dark' onclick='S.verify=null;ubah()'>BATAL</button></div>";
+ return h+"</div>";
+}
+function boxes(aktif){var h="";for(var i=0;i<4;i++)
+ h+="<div class='jbox"+(aktif&&TJID==i+1?" aktif":"")+"'><small>JURI "+(i+1)+"</small><b>"+nilaiJ(i)+"</b></div>";return h;}
+function renderRingan(){
+ if(!S.history)S.history=[];if(!S.dewanHistory)S.dewanHistory=[];
+ $("sb").textContent=S.b.score;$("sr").textContent=S.r.score;
+ $("penb").innerHTML=pen(S.b,"#3b82f6");$("penr").innerHTML=pen(S.r,"#f43f5e");
+ $("diff").textContent=Math.abs(S.b.score-S.r.score);
+ $("tvt").textContent=fmt(S.sec);$("tt").textContent=fmt(S.sec);
+ $("tvstatus").textContent="Babak "+S.round+" - "+(S.run?"LIVE":"JEDA");
+ for(var i=1;i<=3;i++)$("r"+i).className=S.round==i?"on":"";
+ $("detailB").innerHTML=detail(S.b,"SUDUT BIRU","#60a5fa");
+ $("detailR").innerHTML=detail(S.r,"SUDUT MERAH","#fb7185");
+ var last=S.history[S.history.length-1];
+ var teksPoin=last?("+"+last.p+" "+(last.side=="b"?"BIRU":"MERAH")+" ("+(last.p==1?"Pukulan":"Tendangan")+")"):"belum ada";
+ $("lastInput").textContent="Input terakhir: "+teksPoin;
+ $("lastPoinDewan").textContent="Poin Juri terakhir: "+teksPoin;
+ var ld=S.dewanHistory[S.dewanHistory.length-1];
+ $("lastDewan").textContent=ld?
+  "Input Dewan terakhir: "+ld.jenis.toUpperCase()+" "+(ld.side=="b"?"BIRU":"MERAH"):
+  "Input Dewan terakhir: belum ada";
+ $("jlock").textContent=S.run?"PERTANDINGAN LIVE - Input Juri Terbuka":"INPUT JURI TERKUNCI";
+ $("tbtn").textContent=S.run?"Jeda":"Mulai";
+ $("dbtn").textContent=S.run?"Pause Pertandingan":"Mulai Pertandingan";
+ $("tgrBoxes").innerHTML=boxes(true);$("tvtgrBoxes").innerHTML=boxes(false);
+ $("tgrMine").textContent=nilaiJ(TJID-1);
+ $("tgrWrong").textContent=S.tgrJudges[TJID-1].wrong;
+ $("tgrscore").textContent=nilaiTgr();$("tvtgrscore").textContent=nilaiTgr();
+ $("tvtgrt").textContent=fmt(S.tgrSec);
+}
+function render(){
+ if(!S.tgrJudges||S.tgrJudges.length<4)S.tgrJudges=[{wrong:0},{wrong:0},{wrong:0},{wrong:0}];
+ if(!S.foto)S.foto={b:"",r:"",size:120,shape:"50%",show:1};
+ renderRingan();
+ $("tvb").textContent=S.b.name;$("tvbc").textContent=S.b.cont;
+ $("tvr").textContent=S.r.name;$("tvrc").textContent=S.r.cont;
+ $("jbn").textContent=S.b.name;$("jrn").textContent=S.r.name;
+ $("tvkelas").textContent=S.kelas;$("tvpartai").textContent=S.partai;
+ $("tround").textContent=S.round;$("dpartai").textContent=S.partai;
+ for(var i=1;i<=3;i++)$("jtab"+i).className=JID==i?"blue":"dark";
+ for(var k=1;k<=4;k++)$("tjtab"+k).className=TJID==k?"blue":"dark";
+ $("verifyTv").innerHTML=verifyHTML("tv");
+ $("verifyDewan").innerHTML=verifyHTML("dewan");
+ $("verifyJuri").innerHTML=verifyHTML("juri");
+ $("fotoTv").innerHTML=fotoHTML();
+ $("fotoPreview").innerHTML=fotoHTML();
+ $("fotoSizeLabel").textContent=S.foto.size;
+ $("winner").textContent=S.winner;
+ $("winner").style.background=S.winner?(S.winner.indexOf("BIRU")>-1?"#1d4ed8":"#be123c"):"transparent";
+ $("listPartai").innerHTML=S.partaiList.map(function(p,i){
+  return "<div class='item'><span><b>Partai "+p.partai+"</b> - "+p.kelas+"<br>"+p.bn+" ("+p.bc+") vs "+p.rn+" ("+p.rc+")</span>"+
+  "<button type='button' class='blue' onclick='aktifPartai("+i+")'>Aktifkan</button></div>";}).join("");
+ $("listTgr").innerHTML=S.tgrList.map(function(p,i){
+  return "<div class='item'><span><b>"+p.name+"</b> ("+p.cont+") - "+p.cat+"</span>"+
+  "<button type='button' class='blue' onclick='aktifTgr("+i+")'>Aktifkan</button></div>";}).join("");
+ $("jadwalJudul").textContent="JADWAL - "+S.ev;
+ $("jadwalInfo").textContent=S.jadwal.length?S.jadwal.length+" jadwal tersambung":"Belum ada jadwal";
+ $("jadwalBody").innerHTML=S.jadwal.map(function(j){
+  return "<tr><td>"+j.jam+"</td><td>"+j.partai+"</td><td>"+j.jenis+"</td><td><b>"+j.bn+"</b></td><td>"+j.bc+"</td><td><b>"+j.rn+"</b></td><td>"+j.rc+"</td><td>"+j.kelas+"</td><td>"+j.gelanggang+"</td></tr>";}).join("");
+ $("bracket").innerHTML=S.bracket;
+ $("tjNow").textContent=TJID;
+ $("tgrname2").textContent=S.tgrname;$("tvtgrname").textContent=S.tgrname;
+ $("tvtgrcont").textContent=S.tgrcat+" - "+S.tgrcont;
+ $("log").innerHTML=S.log.map(function(x){return "<div>"+x+"</div>";}).join("");
+}
+function catat(t){S.log.unshift(new Date().toLocaleTimeString()+" - "+t);S.log=S.log.slice(0,30);}
+function payloadRingan(){
+ var p={};for(var k in S)p[k]=S[k];
+ p.foto={b:(S.foto.b||"").indexOf("data:")==0?"":S.foto.b,
+         r:(S.foto.r||"").indexOf("data:")==0?"":S.foto.r,
+         size:S.foto.size,shape:S.foto.shape,show:S.foto.show};
+ p.pending=null;
+ return p;
+}
+function kirim(){
+ if(sending){sendQueued=true;return;}
+ sending=true;S.updatedAt=Date.now();
+ fetch(FB,{method:"PUT",headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({deviceId:DEV,updatedAt:S.updatedAt,payload:payloadRingan()})})
+ .then(function(r){$("sync").textContent=r.ok?"SYNC terhubung":"Firebase menolak "+r.status;})
+ .catch(function(){$("sync").textContent="SYNC lokal";})
+ .then(function(){sending=false;if(sendQueued){sendQueued=false;kirim();}});
+}
+function ubah(){render();kirim();}
+function ubahCepat(){renderRingan();kirim();}
+function pull(){if(pulling||document.hidden)return;pulling=true;
+ fetch(FB).then(function(r){return r.json();}).then(function(d){pulling=false;
+  if(d&&d.payload&&d.deviceId!=DEV&&d.updatedAt>S.updatedAt){
+   var fotoLama=S.foto,verLama=S.fotoVer,pendingLama=S.pending;
+   S=d.payload;
+   if(!S.partaiList)S.partaiList=[];if(!S.tgrList)S.tgrList=[];
+   if(!S.jadwal)S.jadwal=[];if(!S.log)S.log=[];
+   if(!S.history)S.history=[];if(!S.dewanHistory)S.dewanHistory=[];
+   if(!S.tgrJudges||S.tgrJudges.length<4)S.tgrJudges=[{wrong:0},{wrong:0},{wrong:0},{wrong:0}];
+   S.pending=pendingLama;
+   if(S.fotoVer==verLama)S.foto=fotoLama;
+   else if(S.foto&&!S.foto.b&&!S.foto.r){S.foto=fotoLama;pullFoto();}
+   var struktur=JSON.stringify([S.partaiList,S.tgrList,S.jadwal,S.bracket,
+    S.verify,S.winner,S.partai,S.b.name,S.r.name,S.tgrname,S.fotoVer]);
+   if(struktur!=strukturTerakhir){strukturTerakhir=struktur;render();}
+   else renderRingan();
+   $("sync").textContent="SYNC terhubung";}})
+ .catch(function(){pulling=false;});}
+setInterval(pull,500);
+function pullVote(){
+ if(votePulling||document.hidden||!S.run)return;votePulling=true;
+ fetch(VOTE).then(function(r){return r.json();}).then(function(v){votePulling=false;
+  if(!v||!v.id||v.id==lastVoteId)return;
+  lastVoteId=v.id;
+  if(v.clear){if(S.pending&&S.pending.id==v.clear)S.pending=null;return;}
+  if(v.dev==DEV)return;
+  if(Date.now()-v.t<6000){
+   S.pending={side:v.side,p:v.p,j:v.j,t:v.t,id:v.id};
+   $("jmsg").textContent="Juri "+v.j+" menekan +"+v.p+" "+(v.side=="b"?"BIRU":"MERAH")+", tekan sama untuk sah";
+  }})
+ .catch(function(){votePulling=false;});
+}
+setInterval(pullVote,350);
+function kirimVote(v){
+ fetch(VOTE,{method:"PUT",headers:{"Content-Type":"application/json"},
+ body:JSON.stringify(v)}).catch(function(){});
+}
+function show(id){var v=document.querySelectorAll(".view");
+ for(var i=0;i<v.length;i++)v[i].classList.add("hidden");
+ $(id).classList.remove("hidden");
+ var m=document.querySelectorAll("#menu button");
+ for(var j=0;j<m.length;j++)m[j].className=m[j].dataset.v==id?"on":"";
+ render();}
+function masuk(v){$("login").classList.add("hidden");$("app").classList.remove("hidden");show(v);pull();pullFoto();}
+function login(){if($("user").value.trim()=="admin"&&$("pass").value.trim()=="12345")masuk("sekre");
+ else alert("Username atau Password salah");}
+function baris(id){return $(id).value.split("\n").filter(function(x){return x.trim();});}
+function pecah(line){return line.split("|").map(function(x){return x.trim();});}
+function simpanDaftar(){var L=baris("daftar");if(!L.length){alert("Isi daftar dulu");return;}
+ S.partaiList=L.map(function(line,i){var p=pecah(line);
+  return{partai:p[0]||i+1,bn:p[1]||"-",bc:p[2]||"-",rn:p[3]||"-",rc:p[4]||"-",kelas:p[5]||"-"};});
+ ubah();alert(S.partaiList.length+" partai tersimpan");}
+function aktifPartai(i){var p=S.partaiList[i];if(!p)return;
+ S.aktifIdx=i;S.partai=p.partai;S.kelas=p.kelas;S.b=atlet();S.r=atlet();
+ S.b.name=p.bn;S.b.cont=p.bc;S.r.name=p.rn;S.r.cont=p.rc;
+ S.sec=120;S.run=false;S.round=1;S.winner="";S.verify=null;S.pending=null;
+ S.history=[];S.dewanHistory=[];
+ catat("Partai "+S.partai+" aktif");ubah();alert("Partai "+S.partai+" aktif");}
+function partaiBerikutnya(){if(S.aktifIdx+1>=S.partaiList.length){alert("Sudah partai terakhir");return;}
+ aktifPartai(S.aktifIdx+1);}
+function buatBagan(){var L=baris("roster");while(L.length<8)L.push("Peserta "+(L.length+1));
+ function m(a,b){return "<div class='item'><span>"+a+" vs "+b+"</span></div>";}
+ S.bracket="<b>PENYISIHAN</b>"+m(L[0],L[1])+m(L[2],L[3])+m(L[4],L[5])+m(L[6],L[7])+
+ "<b>SEMIFINAL</b>"+m("Pemenang P1","Pemenang P2")+m("Pemenang P3","Pemenang P4")+
+ "<b>FINAL</b>"+m("Pemenang SF1","Pemenang SF2");ubah();alert("Bagan jadi");}
+function simpanTgr(){var L=baris("daftarTgr");if(!L.length){alert("Isi daftar TGR dulu");return;}
+ S.tgrList=L.map(function(line){var p=pecah(line);
+  return{name:p[0]||"-",cont:p[1]||"-",cat:p[2]||"Tunggal"};});
+ ubah();alert(S.tgrList.length+" atlet TGR tersimpan");}
+function aktifTgr(i){var p=S.tgrList[i];if(!p)return;
+ S.tgrname=p.name;S.tgrcont=p.cont;S.tgrcat=p.cat;
+ S.tgrJudges=[{wrong:0},{wrong:0},{wrong:0},{wrong:0}];
+ S.tgrSec=180;S.tgrRun=false;ubah();alert("Atlet TGR aktif: "+p.name);}
+function tambahJam(jam,menit){var p=jam.split(":"),t=(+p[0])*60+(+p[1])+menit;
+ var h=Math.floor(t/60)%24,m=t%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+function jadwalOtomatis(){
+ if(!S.partaiList.length&&!S.tgrList.length){alert("Simpan daftar partai atau TGR dulu");return;}
+ S.ev=$("ev").value||S.ev;
+ var jam=$("jamMulai").value||"08:00",dur=parseInt($("durasi").value)||10,gel=$("gelanggang").value;
+ var td=S.partaiList.map(function(p){return{jenis:"Tanding",bn:p.bn,bc:p.bc,rn:p.rn,rc:p.rc,kelas:p.kelas};});
+ var tg=S.tgrList.map(function(p){return{jenis:"TGR",bn:p.name,bc:p.cont,rn:"",rc:"",kelas:p.cat};});
+ var urut=[],i=0;
+ if($("urutan").value=="tgr")urut=tg.concat(td);
+ else if($("urutan").value=="campur"){while(i<td.length||i<tg.length){
+  if(td[i])urut.push(td[i]);if(tg[i])urut.push(tg[i]);i++;}}
+ else urut=td.concat(tg);
+ S.jadwal=urut.map(function(j,i){return{jam:tambahJam(jam,i*dur),partai:i+1,jenis:j.jenis,
+  bn:j.bn,bc:j.bc,rn:j.rn,rc:j.rc,kelas:j.kelas,gelanggang:gel};});
+ ubah();show("jadwal");alert("Jadwal jadi "+S.jadwal.length+" baris");}
+function jadwalManual(){var L=baris("jmText");if(!L.length){alert("Isi jadwal manual dulu");return;}
+ S.ev=$("ev").value||S.ev;
+ S.jadwal=L.map(function(line,i){var p=pecah(line);
+  return{jam:p[0]||"-",partai:p[1]||i+1,jenis:p[2]||"Tanding",bn:p[3]||"-",bc:p[4]||"-",
+  rn:p[5]||"",rc:p[6]||"",kelas:p[7]||"-",gelanggang:p[8]||"Gelanggang A"};});
+ ubah();show("jadwal");alert("Jadwal manual tersimpan");}
+function kirimJadwal(){if(!S.jadwal.length){alert("Belum ada jadwal");return;}
+ kirim();alert("Jadwal terkirim ke semua perangkat");}
+function exportExcel(){if(!S.jadwal.length){alert("Belum ada jadwal");return;}
+ var rows=S.jadwal.map(function(j){return "<tr><td>"+j.jam+"</td><td>"+j.partai+"</td><td>"+j.jenis+"</td><td>"+j.bn+"</td><td>"+j.bc+"</td><td>"+j.rn+"</td><td>"+j.rc+"</td><td>"+j.kelas+"</td><td>"+j.gelanggang+"</td></tr>";}).join("");
+ var isi="<html><head><meta charset='UTF-8'></head><body><h2>JADWAL - "+S.ev+"</h2><table border='1'>"+
+ "<tr><th>Jam</th><th>Partai</th><th>Jenis</th><th>Biru</th><th>Kontingen</th><th>Merah</th><th>Kontingen</th><th>Kelas</th><th>Gelanggang</th></tr>"+rows+"</table></body></html>";
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+isi],{type:"application/vnd.ms-excel"}));
+ a.download="Jadwal_Pencak_Silat.xls";document.body.appendChild(a);a.click();a.remove();
+ alert("File Excel terunduh");}
+function salinExcel(){if(!S.jadwal.length){alert("Belum ada jadwal");return;}
+ var teks="Jam\tPartai\tJenis\tBiru\tKontingen\tMerah\tKontingen\tKelas\tGelanggang\n"+
+ S.jadwal.map(function(j){return[j.jam,j.partai,j.jenis,j.bn,j.bc,j.rn,j.rc,j.kelas,j.gelanggang].join("\t");}).join("\n");
+ var ta=document.createElement("textarea");ta.value=teks;document.body.appendChild(ta);
+ ta.select();document.execCommand("copy");ta.remove();alert("Tersalin, tempel ke Excel");}
+function tgrSalah(d){var j=S.tgrJudges[TJID-1];j.wrong=Math.max(0,j.wrong+d);ubahCepat();}
+function vote(side,p){
+ if(!S.run){alert("Pertandingan belum dimulai Dewan");return;}
+ var now=Date.now(),q=S.pending;
+ if(q&&q.side==side&&q.p==p&&q.j!=JID&&now-q.t<6000){
+  S[side].score+=p;
+  if(!S.history)S.history=[];
+  S.history.push({side:side,p:p});
+  catat("Poin +"+p+" "+(side=="b"?"BIRU":"MERAH"));
+  $("jmsg").textContent="SAH +"+p+" "+(side=="b"?"BIRU":"MERAH");
+  kirimVote({id:"c"+now,clear:q.id,dev:DEV,t:now});
+  S.pending=null;
+  ubahCepat();
+ }else{
+  var id=DEV+"-"+now;
+  S.pending={side:side,p:p,j:JID,t:now,id:id};
+  lastVoteId=id;
+  $("jmsg").textContent="Juri "+JID+" menekan +"+p+" "+(side=="b"?"BIRU":"MERAH")+", menunggu juri ke-2";
+  kirimVote({id:id,side:side,p:p,j:JID,t:now,dev:DEV});
+ }
+}
+function batalTekanan(){
+ if(!S.pending){alert("Tidak ada tekanan yang menunggu");return;}
+ if(S.pending.j!=JID){alert("Itu tekanan Juri "+S.pending.j+", bukan tekanan Anda");return;}
+ kirimVote({id:"c"+Date.now(),clear:S.pending.id,dev:DEV,t:Date.now()});
+ S.pending=null;$("jmsg").textContent="Tekanan Juri "+JID+" dibatalkan";
+ catat("Juri "+JID+" batal tekanan");
+}
+function batalInput(){
+ if(!S.history||!S.history.length){alert("Belum ada poin Juri yang bisa dibatalkan");return;}
+ var last=S.history.pop();
+ S[last.side].score-=last.p;S.pending=null;
+ catat("Batal poin -"+last.p+" "+(last.side=="b"?"BIRU":"MERAH"));
+ ubahCepat();
+}
+function batalDewan(){
+ if(!S.dewanHistory||!S.dewanHistory.length){
+  alert("Belum ada input Dewan yang bisa dibatalkan");return;}
+ var last=S.dewanHistory.pop(),a=S[last.side];
+ if(last.jenis=="jatuhan"){a.drop=Math.max(0,a.drop-1);a.score-=3;}
+ if(last.jenis=="binaan")a.binaan=Math.max(0,a.binaan-1);
+ if(last.jenis=="teguran"){a.teguran=Math.max(0,a.teguran-1);a.score+=1;}
+ if(last.jenis=="peringatan"){a.peringatan=Math.max(0,a.peringatan-1);a.score+=5;}
+ catat("Dewan batal "+last.jenis+" "+(last.side=="b"?"BIRU":"MERAH"));
+ ubahCepat();
+ alert("Dibatalkan: "+last.jenis.toUpperCase()+" "+(last.side=="b"?"BIRU":"MERAH"));
+}
+function minta(side,jenis){S.verify={side:side,jenis:jenis,votes:{1:null,2:null,3:null}};ubah();}
+function voteVerify(sah){if(!S.verify)return;
+ S.verify.votes[JID]=sah;var a=0,b=0;
+ for(var i=1;i<=3;i++){if(S.verify.votes[i]===true)a++;if(S.verify.votes[i]===false)b++;}
+ if(a>=2){terapkan();return;}
+ if(b>=2){S.verify=null;}
+ ubah();}
+function terapkan(){if(!S.verify)return;
+ var side=S.verify.side,a=S[side],j=S.verify.jenis;
+ if(j=="jatuhan"){a.drop++;a.score+=3;}
+ if(j=="binaan")a.binaan++;
+ if(j=="teguran"){a.teguran++;a.score-=1;}
+ if(j=="peringatan"){a.peringatan++;a.score-=5;}
+ if(!S.dewanHistory)S.dewanHistory=[];
+ S.dewanHistory.push({side:side,jenis:j});
+ catat("Dewan "+j+" "+(side=="b"?"BIRU":"MERAH")+" sah");
+ S.verify=null;ubah();}
+function keputusan(jenis,pemenang){S.run=false;S.verify=null;
+ S.winner=jenis+" - PEMENANG SUDUT "+pemenang;ubah();show("tv");}
+function selesai(){keputusan("SELESAI",S.b.score>S.r.score?"BIRU":S.r.score>S.b.score?"MERAH":"SERI");}
+function toggleTimer(){S.run=!S.run;ubahCepat();}
+function babak(n){S.round=n;S.sec=120;S.run=false;ubahCepat();}
+setInterval(function(){
+ if(S.run&&S.sec>0){S.sec--;if(S.sec==0)S.run=false;
+  $("tvt").textContent=fmt(S.sec);$("tt").textContent=fmt(S.sec);}
+ if(S.tgrRun&&S.tgrSec>0){S.tgrSec--;if(S.tgrSec==0)S.tgrRun=false;
+  $("tvtgrt").textContent=fmt(S.tgrSec);}
+},1000);
+render();pull();pullFoto();
+</script>
+</body></html>
